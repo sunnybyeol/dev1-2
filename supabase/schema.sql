@@ -13,6 +13,7 @@ create table if not exists public.books (
 );
 
 alter table public.books enable row level security;
+grant select, insert, update, delete on public.books to authenticated;
 create policy "Users can view their own books" on public.books for select to authenticated using ((select auth.uid()) = user_id);
 create policy "Users can create their own books" on public.books for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "Users can update their own books" on public.books for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
