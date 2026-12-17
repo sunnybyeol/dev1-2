@@ -29,7 +29,7 @@ export default function BookForm({ initialValues = blank, onSubmit, submitLabel 
   };
 
   return <form className="book-form" onSubmit={submit} noValidate>
-    <Field label="책 제목 *" name="title" value={values.title} onChange={update} placeholder="예: 작은 습관의 힘" error={errors.title} maxLength={120} required />
+    <Field label="책 제목 *" name="title" value={values.title} onChange={update} placeholder="예: 해리포터 마법사의 돌" error={errors.title} maxLength={120} required />
     <Field label="작가" name="author" value={values.author} onChange={update} placeholder="작가 이름" maxLength={100} />
     <div className="form-row">
       <label className="field"><span>읽기 상태</span><select name="status" value={values.status} onChange={update}><option value="reading">읽는 중</option><option value="finished">완독</option><option value="wishlist">읽고 싶어요</option></select></label>
